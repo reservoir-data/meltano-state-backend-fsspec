@@ -67,6 +67,7 @@ dev = [
   { include-group = "typing" },
 ]
 testing = [
+  "cffi",
   "coverage>=7.10.7",
   "meltano-state-backend-fsspec[azure,gcs,s3,sftp]",
   "pytest>=9",
@@ -83,6 +84,7 @@ typing = [
 required-version = ">=0.13"
 [tool.uv.sources]
 meltano = { git = "https://github.com/meltano/meltano.git" }
+cffi = { git = "https://github.com/python-cffi/cffi.git", marker = "python_version >= '3.16'" }
 
 [tool.ruff]
 line-length = 88
