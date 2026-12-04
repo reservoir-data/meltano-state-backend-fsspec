@@ -16,7 +16,6 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
-  "Programming Language :: Python :: 3.16",
 ]
 dependencies = [
   "fsspec>=2025.9",
@@ -67,7 +66,6 @@ dev = [
   { include-group = "typing" },
 ]
 testing = [
-  "cffi",
   "coverage>=7.10.7",
   "meltano-state-backend-fsspec[azure,gcs,s3,sftp]",
   "pytest>=9",
@@ -84,11 +82,10 @@ typing = [
 required-version = ">=0.13"
 [tool.uv.sources]
 meltano = { git = "https://github.com/meltano/meltano.git" }
-cffi = { git = "https://github.com/python-cffi/cffi.git", marker = "python_version >= '3.16'" }
 
 [tool.ruff]
-line-length = 88
 required-version = ">=0.17"
+line-length = 88
 [tool.ruff.lint]
 extend-select = [
   "A",    # flake8-builtins
@@ -155,7 +152,6 @@ pydocstyle.convention = "google"
 
 [tool.pyproject-fmt]
 keep_full_version = true
-max_supported_python = "3.16"
 table_format = "long"
 
 [tool.mypy]
