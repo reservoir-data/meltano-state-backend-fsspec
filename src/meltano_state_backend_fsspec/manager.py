@@ -42,7 +42,7 @@ def _guess_key_class(pkey: str, *, passphrase: str | None = None) -> PKey:
     # The order matters - try most common types first
     for key_class in (Ed25519Key, RSAKey, ECDSAKey):
         try:
-            return key_class.from_private_key(  # type: ignore[no-any-return, no-untyped-call]
+            return key_class.from_private_key(  # mypy: ignore[no-any-return, no-untyped-call]
                 io.StringIO(pkey),
                 password=passphrase,
             )
@@ -165,7 +165,7 @@ class FSSpecStateStoreManager(StateStoreManager):
                 if _utc_now() > (float(reader.read()) + self.lock_timeout_seconds):
                     with contextlib.suppress(FileNotFoundError, OSError):
                         # Use fs.rm_file() to avoid Content-MD5 issues with MinIO
-                        lock_path.fs.rm_file(lock_path.path)  # type: ignore[no-untyped-call]
+                        lock_path.fs.rm_file(lock_path.path)  # mypy: ignore[no-untyped-call]
                     return False
                 return True
         except FileNotFoundError:
@@ -208,7 +208,7 @@ class FSSpecStateStoreManager(StateStoreManager):
         # MinIO's DeleteObjects
         for file_path in state_dir.iterdir():
             with contextlib.suppress(FileNotFoundError, OSError):
-                file_path.fs.rm_file(file_path.path)  # type: ignore[no-untyped-call]
+                file_path.fs.rm_file(file_path.path)  # mypy: ignore[no-untyped-call]
 
         # Remove the directory itself
         with contextlib.suppress(FileNotFoundError, OSError):
@@ -253,4 +253,4 @@ class FSSpecStateStoreManager(StateStoreManager):
             yield
         finally:
             with contextlib.suppress(FileNotFoundError, OSError):
-                lock_path.fs.rm_file(lock_path.path)  # type: ignore[no-untyped-call]
+                lock_path.fs.rm_file(lock_path.path)  # mypy: ignore[no-untyped-call]
